@@ -39,4 +39,12 @@ class BoxersTest {
         int endHp = boxer.getHp();
         assertTrue(startHp < endHp);
     }
+    @Test
+    void recoverNotMoreThanStartHp(){
+        int startHp = boxer.getHp();
+        boxer.recover();
+        int afterRecoverHp = boxer.getHp();
+        assertTrue(startHp == afterRecoverHp);
+    }
+
 }
