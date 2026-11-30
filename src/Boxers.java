@@ -9,12 +9,13 @@ abstract public class Boxers implements Fightable {
     private final int MAX_DAMAGE;
 
     public Boxers( String name, int minDamage, int maxDamage, int startHp) {
-        this.hp = this.startHp;
+        this.startHp = startHp;
+        this.hp = startHp;
         this.name = name;
         this.action = Action.ATTACK;
         this.MIN_DAMAGE = minDamage;
         this.MAX_DAMAGE = maxDamage;
-        this.startHp = startHp;
+
     }
 
     @Override
@@ -37,6 +38,7 @@ abstract public class Boxers implements Fightable {
             newHp= startHp;
         }
         this.setHp(newHp);
+        System.out.println(this.name + " is now recovering." + " Now has " + newHp + " hp.");
     }
 
     public int getHp() {
@@ -45,7 +47,6 @@ abstract public class Boxers implements Fightable {
 
     public void setHp(int hp) {
         this.hp = hp;
-        // Kan inte bli lägre än 0
         if (hp<0){
             this.hp=0;
         }
