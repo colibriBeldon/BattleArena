@@ -1,5 +1,6 @@
 public enum Action {
         ATTACK,
-        SPECIAL
+        SPECIAL,
+        RECOVER
     }
 

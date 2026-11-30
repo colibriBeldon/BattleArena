@@ -10,6 +10,8 @@ public class BattleService {
                 performAttack(actor, target);
             } else if (action == Action.SPECIAL) {
                 actor.specialAbility();
+            } else if (action == Action.RECOVER) {
+                actor.recover();
             }
         }
 
@@ -18,11 +20,11 @@ public class BattleService {
                 Boxers defender
         ) {
             int damage = attacker.attack();
-            int oldHp = defender.getHp();
+            int oldHp = defender.getHp(); //90
 
-            defender.takeDamage(damage);
+            defender.takeDamage(damage);// 90-10 = 80
 
-            int actualDamage = oldHp - defender.getHp();
+            int actualDamage = oldHp - defender.getHp(); //90 - 90 = 0
 
             if (actualDamage == 0 && damage > 0) {
                 System.out.println(

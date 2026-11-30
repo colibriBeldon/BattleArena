@@ -11,19 +11,19 @@ import java.net.Socket;
 import java.util.Scanner;
 
 public class Client {
-    public static boolean saveResult(String result) {
+    public static boolean saveResult(String result) { // skickar resultat till server
 
-        try (Socket socket = new Socket("127.0.0.1", 5000)) {
-            PrintWriter printWriter = new PrintWriter(socket.getOutputStream(), true);
-            System.out.println("Connected to server");
+        try (Socket socket = new Socket("localhost", 5000)) { // skapar Socket
+            PrintWriter printWriter = new PrintWriter(socket.getOutputStream(), true); // skapa object av PrintWriter
+            System.out.println("Connected to server"); // printa lyckat
 
-            printWriter.println(result);
-        } catch (IOException e){
-            System.out.println("Connection refused");
-            e.printStackTrace();
-            return false;
+            printWriter.println(result);// Skicka resultat till server
+        } catch (IOException e){// om det blir error
+            System.out.println("Connection refused");// printa fel
+            e.printStackTrace();// printa fel
+            return false; // returnera falskt
         }
-    return true;
+    return true;// returnera sant om lyckat.
 
 
     }
