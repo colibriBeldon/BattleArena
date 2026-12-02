@@ -2,8 +2,8 @@ import java.util.Random;
 public class MohamedAli extends Boxers{
     private boolean noDamage = false;
 
-    private static final int MIN_DAMAGE = 8;
-    private static final int MAX_DAMAGE = 12;
+    private static final int MIN_DAMAGE = 18;
+    private static final int MAX_DAMAGE = 22;
     private static final int START_HP = 110;
     public MohamedAli( String name) {
         super(name,MIN_DAMAGE,MAX_DAMAGE,START_HP);
