@@ -14,9 +14,8 @@ public class MikeTyson extends Boxers{
 
     @Override
     public int attack() {
-        Random random = new Random();
-        int damage = random.nextInt(MIN_DAMAGE, MAX_DAMAGE + 1);
 
+        int damage = super.attack();
         if (powerPunchReady) {
             powerPunchReady = false;
             System.out.println(getName() + " använder sitt kraftslag!");
