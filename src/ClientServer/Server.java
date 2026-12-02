@@ -11,32 +11,31 @@ import java.nio.file.StandardOpenOption;
 
 public class Server  implements Runnable{
 
-    Path path = Path.of( "C:\\Users\\Dator\\IdeaProjects\\Battle Arena\\src\\ClientServer\\SpelResultat");
+    Path path = Path.of( "src/ClientServer/SpelResultat");
 
     @Override
      public void run() {
         try (ServerSocket serverSocket = new ServerSocket(5000)) {
             System.out.println("Server started");
-            while (true) {
+            while (true) { // medans sann
                 System.out.println("Väntar på nästa klient");
                 try (Socket client = serverSocket.accept()) {
 
                     BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(client.getInputStream()));
                     System.out.println("Client connected");
-                    String messaage;
+                    String message;
 
-                    while ((messaage = bufferedReader.readLine()) != null) {
-                        // save message to file
+                    while ((message = bufferedReader.readLine()) != null) {
+
                         try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8,
                                 StandardOpenOption.CREATE, StandardOpenOption.APPEND)){
-                            writer.write(messaage);
+                            writer.write(message);
                             writer.newLine();
                         } catch (IOException e) {
                             System.out.println("Could not save result");
                             System.out.println(e.getMessage());
                         }
                     }
-
                     System.out.println("Client disconnected");
                 } catch (IOException e) {
                     System.out.println("Server error " + e.getMessage());
@@ -48,6 +47,8 @@ public class Server  implements Runnable{
             System.out.println("Server error " + e.getMessage());
         }
     }
+
+
     public void readResults(){
         System.out.println("read results");
         try(BufferedReader reader = Files.newBufferedReader(path,StandardCharsets.UTF_8)) {

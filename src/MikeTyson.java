@@ -14,14 +14,12 @@ public class MikeTyson extends Boxers{
 
     @Override
     public int attack() {
-
         int damage = super.attack();
         if (powerPunchReady) {
             powerPunchReady = false;
             System.out.println(getName() + " använder sitt kraftslag!");
             return damage * 2;
         }
-
         return damage;
     }
 

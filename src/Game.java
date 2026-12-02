@@ -14,9 +14,9 @@ public class Game {
         this.round = 0;
     }
     public void start() {
-        while (player.getHp() > 0 && computer.getHp() > 0) { // Medans båda är mer än 0 hp
-            round++; // Ny runda = +1
-            Action playerAction =  ActionSelection.choosePlayerAction(scanner); // Spelare väljer action
+        while (player.getHp() > 0 && computer.getHp() > 0) {
+            round++;
+            Action playerAction =  ActionSelection.choosePlayerAction(scanner);
             BattleService.performAction(player, computer, playerAction);
 
             if (computer.getHp() == 0) {
@@ -28,7 +28,7 @@ public class Game {
             );
         }
 
-        // Spara till fil med Client och server
+
         String winnerName = "";
         if (player.getHp() == 0) {
             System.out.println(computer.getName() + " vann!");

@@ -23,6 +23,7 @@ abstract public class Boxers implements Fightable {
         setHp(getHp()-damage);
     }
 
+    @Override
     public int attack() {
         Random random = new Random();
         return random.nextInt(MIN_DAMAGE, MAX_DAMAGE);
@@ -69,3 +70,4 @@ abstract public class Boxers implements Fightable {
 
 
 }
+

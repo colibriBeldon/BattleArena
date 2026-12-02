@@ -9,7 +9,7 @@ public class MohamedAli extends Boxers{
         super(name,MIN_DAMAGE,MAX_DAMAGE,START_HP);
 
     }
-    // en funktion för att dra av damage
+
 
     @Override // Polymorphism
     public void takeDamage(int damage){
@@ -18,7 +18,7 @@ public class MohamedAli extends Boxers{
             System.out.println(this.getName() +  " tog ingen skada");
             return;
         }
-        // Dra av damage från hp
+
         super.setHp(getHp()-damage);
     }
 

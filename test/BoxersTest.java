@@ -32,7 +32,7 @@ class BoxersTest {
         assertTrue(isRandom);
     }
     @Test
-    void recover(){
+    void recover(){ // TDD
         boxer.takeDamage(10);
         int startHp = boxer.getHp();
         boxer.recover();

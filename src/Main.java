@@ -24,7 +24,7 @@ class Main {
             }
             System.out.println("Namnet du skrev in är inte giltigt. Får bara innehålla bokstäver");
         }
-        // hör ifrån kan vi flytta logiken till Game och andra klasser
+
         Boxers player = CharacterSelection.choosePlayerCharacter(scanner, playerName);
         Boxers computer = CharacterSelection.chooseComputerCharacter();
 

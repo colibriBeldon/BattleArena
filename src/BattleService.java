@@ -20,11 +20,11 @@ public class BattleService {
                 Boxers defender
         ) {
             int damage = attacker.attack();
-            int oldHp = defender.getHp(); //90
+            int oldHp = defender.getHp();
 
-            defender.takeDamage(damage);// 90-10 = 80
+            defender.takeDamage(damage);
 
-            int actualDamage = oldHp - defender.getHp(); //90 - 90 = 0
+            int actualDamage = oldHp - defender.getHp();
 
             if (actualDamage == 0 && damage > 0) {
                 System.out.println(
@@ -55,8 +55,3 @@ public class BattleService {
         }
     }
 
-
-/*utföra attacker
-utföra specialförmågor
-skriva ut resultat
-visa HP*/
