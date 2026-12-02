@@ -10,6 +10,8 @@ class Main {
 
         Scanner scanner = new Scanner(System.in);
 
+        showStartMenu(scanner, server);
+
         String playerName;
         System.out.println("Skriv ditt namn:");
         while (true) {
@@ -34,5 +36,22 @@ class Main {
 
     }
 
-}
 
+    static void showStartMenu(Scanner scanner, Server server) {
+        while (true) {
+            System.out.println("Välj ett alternativ:");
+            System.out.println("1. Starta spel");
+            System.out.println("2. Läsa spelresultat");
+            String choice = scanner.nextLine().strip();
+
+            if (choice.equals("1")) {
+                return;
+            } else if (choice.equals("2")) {
+                server.readResults();
+            } else {
+                System.out.println("Du måste välja 1 eller 2.");
+            }
+        }
+    }
+
+}
