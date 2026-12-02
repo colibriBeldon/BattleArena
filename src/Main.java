@@ -7,33 +7,33 @@ class Main {
         Server server = new Server();
         Thread serverThread = new Thread(server);
         serverThread.start();
-
-        Scanner scanner = new Scanner(System.in);
-
-        showStartMenu(scanner, server);
-
-        String playerName;
-        System.out.println("Skriv ditt namn:");
         while (true) {
-            InputValidation inputValidation = new InputValidation();
-            playerName = scanner.nextLine();
-            if (playerName.isEmpty()) {
-                System.out.println("Namnet får inte var tomt");
-                continue;
+            Scanner scanner = new Scanner(System.in);
+
+            showStartMenu(scanner, server);
+
+            String playerName;
+            System.out.println("Skriv ditt namn:");
+            while (true) {
+                InputValidation inputValidation = new InputValidation();
+                playerName = scanner.nextLine();
+                if (playerName.isEmpty()) {
+                    System.out.println("Namnet får inte var tomt");
+                    continue;
+                }
+                if (inputValidation.isAlpha(playerName)) {
+                    break;
+                }
+                System.out.println("Namnet du skrev in är inte giltigt. Får bara innehålla bokstäver");
             }
-            if (inputValidation.isAlpha(playerName)) {
-                break;
-            }
-            System.out.println("Namnet du skrev in är inte giltigt. Får bara innehålla bokstäver");
+
+            Boxers player = CharacterSelection.choosePlayerCharacter(scanner, playerName);
+            Boxers computer = CharacterSelection.chooseComputerCharacter();
+
+
+            Game game = new Game(player, computer, scanner);
+            game.start();
         }
-
-        Boxers player = CharacterSelection.choosePlayerCharacter(scanner, playerName);
-        Boxers computer = CharacterSelection.chooseComputerCharacter();
-
-
-        Game game = new Game(player, computer,scanner);
-        game.start();
-
     }
 
 
