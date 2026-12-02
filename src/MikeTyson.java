@@ -3,14 +3,14 @@ import java.util.Random;
 public class MikeTyson extends Boxers{
     private boolean powerPunchReady = false;
 
-    private static final int MIN_DAMAGE = 12;
-    private static final int MAX_DAMAGE = 20;
+    private static final int MIN_DAMAGE = 22;
+    private static final int MAX_DAMAGE = 30;
     private static final int START_HP = 120;
 
 
     public MikeTyson(String name) {
             super(name, MIN_DAMAGE,MAX_DAMAGE, START_HP);
-        }
+        }§
 
     @Override
     public int attack() {
